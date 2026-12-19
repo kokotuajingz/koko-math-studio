@@ -117,7 +117,9 @@ export function Shell({ children, supportUrl, demo }: ShellProps) {
         tabIndex={-1}
         className="studio-main"
       >
-        {children}
+        <div key={location.pathname} className="page-transition">
+          {children}
+        </div>
       </main>
 
       <footer className="site-footer">

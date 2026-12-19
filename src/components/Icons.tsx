@@ -2,34 +2,38 @@ export function StudioMarkIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 28 28"
+      viewBox="0 0 32 32"
       fill="none"
       aria-hidden="true"
     >
       <rect
         x="1.5"
         y="1.5"
-        width="25"
-        height="25"
-        rx="3"
+        width="29"
+        height="29"
+        rx="4"
+        fill="#151F1A"
         stroke="currentColor"
-        strokeWidth="1.75"
-      />
-      <path
-        d="M8 20L14 8L20 20"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="square"
+        strokeOpacity="0.5"
+        strokeWidth="1.5"
       />
       <line
-        x1="10.2"
-        y1="16"
-        x2="17.8"
-        y2="16"
+        x1="10"
+        y1="7"
+        x2="10"
+        y2="25"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="2.4"
+        strokeLinecap="square"
       />
-      <circle cx="14" cy="8" r="1.75" fill="currentColor" />
+      <path
+        d="M22 8.5L12.5 16L22.5 24"
+        stroke="#F1F5F2"
+        strokeWidth="2.4"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+      <circle cx="12.5" cy="16" r="2.2" fill="currentColor" />
     </svg>
   );
 }

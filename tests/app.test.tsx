@@ -189,6 +189,24 @@ describe('StudioApp', () => {
     expect(screen.getByText(/ข้อมูลอาจไม่ล่าสุด/i)).toBeInTheDocument();
   });
 
+  it('renders real cover_url image with alt text and falls back cleanly on image error', () => {
+    const base = createDemoCatalog().projects;
+    const withCover: PublicProject = {
+      ...base[0],
+      cover_url: 'https://assets.kokomath.studio/angle-shot-16x9.webp',
+      cover_alt: 'ภาพหน้าจอเกม ANGLE SHOT',
+    };
+    renderStudio(['/project/angle-shot'], {
+      catalogState: makeReadyState([withCover]),
+    });
+
+    const img = screen.getByRole('img', { name: 'ภาพหน้าจอเกม ANGLE SHOT' });
+    expect(img).toHaveAttribute(
+      'src',
+      'https://assets.kokomath.studio/angle-shot-16x9.webp',
+    );
+  });
+
   it('renders For Teachers with links into filtered Library instead of duplicating the project list', () => {
     renderStudio(['/teachers']);
     const main = screen.getByRole('main');

@@ -52,78 +52,123 @@ export function HomePage({ catalog, stale, onRetry }: HomePageProps) {
             />
           )}
 
-          <div className="hero__layout">
-            <div>
-              <p className="hero__kicker">KOKO Math Studio</p>
-              <h1 className="hero__title">Making Mathematics Tangible.</h1>
-              <p className="hero__subtitle">
-                สื่อเกมและซอฟต์แวร์เพื่อการเรียนรู้คณิตศาสตร์
-                ที่เปลี่ยนแนวคิดนามธรรมให้จับต้องได้จริงสำหรับนักเรียนและครู
-              </p>
+          <div className="hero__intro">
+            <p className="hero__kicker">KOKO Math Studio</p>
+            <h1 className="hero__title">Making Mathematics Tangible.</h1>
+            <p className="hero__subtitle">
+              สื่อเกมและซอฟต์แวร์เพื่อการเรียนรู้คณิตศาสตร์
+              ที่เปลี่ยนแนวคิดนามธรรมให้จับต้องได้จริงสำหรับนักเรียนและครู
+            </p>
 
-              <div className="hero__actions">
-                <Link className="btn btn--primary" to="/library">
-                  สำรวจผลงาน
-                  <ArrowRightIcon />
-                </Link>
-                <Link className="btn btn--secondary" to="/teachers">
-                  แนวทางสำหรับครู
-                </Link>
-              </div>
-
-              <ul className="hero__principles" aria-label="หลักการของสตูดิโอ">
-                <li>เปิดใช้งานฟรีทุกสื่อ</li>
-                <li>ไม่ต้องสมัครสมาชิก</li>
-                <li>ไม่มีโฆษณาคั่น</li>
-              </ul>
+            <div className="hero__actions">
+              <Link className="btn btn--primary" to="/library">
+                สำรวจผลงาน
+                <ArrowRightIcon />
+              </Link>
+              <Link className="btn btn--secondary" to="/teachers">
+                แนวทางสำหรับครู
+              </Link>
             </div>
 
-            {featuredProject && (
-              <aside className="featured-card" aria-label="ผลงานแนะนำ">
-                <div className="featured-card__bar">
-                  <span className="featured-card__label">Featured Project</span>
-                  <span>
-                    {formatMediaType(featuredProject.type)} ·{' '}
+            <ul className="hero__principles" aria-label="หลักการของสตูดิโอ">
+              <li>เปิดใช้งานฟรีทุกสื่อ</li>
+              <li>ไม่ต้องสมัครสมาชิก</li>
+              <li>ไม่มีโฆษณาคั่น</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {featuredProject && (
+        <section
+          className="section section--featured"
+          aria-labelledby="featured-heading"
+        >
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <p className="section-eyebrow">Featured Project</p>
+                <h2 id="featured-heading" className="section-header__title">
+                  ผลงานแนะนำจากสตูดิโอ
+                </h2>
+              </div>
+              <span className="featured-meta-tag">
+                {formatMediaType(featuredProject.type)} ·{' '}
+                {formatGrade(
+                  featuredProject.grade_min,
+                  featuredProject.grade_max,
+                )}
+              </span>
+            </div>
+
+            <article className="featured-showcase">
+              <Link
+                className="featured-showcase__media"
+                to={`/project/${featuredProject.slug}`}
+                aria-label={`ดูรายละเอียด ${featuredProject.title_th}`}
+              >
+                <ProjectCover project={featuredProject} variant="featured" />
+              </Link>
+
+              <div className="featured-showcase__content">
+                <div className="project-card__meta" style={{ justifyContent: 'flex-start' }}>
+                  <span className="badge badge--type">
+                    {formatMediaType(featuredProject.type)}
+                  </span>
+                  <span className="badge badge--grade">
                     {formatGrade(
                       featuredProject.grade_min,
                       featuredProject.grade_max,
                     )}
                   </span>
                 </div>
-                <ProjectCover project={featuredProject} variant="card" />
-                <div className="featured-card__body">
-                  <h2 className="featured-card__title">
-                    {featuredProject.title_th}
-                  </h2>
-                  <p className="featured-card__desc">
-                    {featuredProject.short_description}
-                  </p>
-                  <div className="hero__actions" style={{ marginBottom: 0 }}>
-                    <Link
-                      className="btn btn--primary"
-                      to={`/project/${featuredProject.slug}`}
+
+                <h3 className="featured-showcase__title">
+                  {featuredProject.title_th}
+                </h3>
+                <p className="featured-showcase__desc">
+                  {featuredProject.short_description}
+                </p>
+
+                {featuredProject.topics.length > 0 && (
+                  <ul className="topic-list" aria-label="หัวข้อคณิตศาสตร์">
+                    {featuredProject.topics.map((topic) => (
+                      <li key={topic} className="topic-chip">
+                        {topic}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                <div className="featured-showcase__actions">
+                  <Link
+                    className="btn btn--primary"
+                    to={`/project/${featuredProject.slug}`}
+                  >
+                    เปิดดูรายละเอียด
+                    <ArrowRightIcon />
+                  </Link>
+                  {featuredProject.play_url ? (
+                    <a
+                      className="btn btn--secondary"
+                      href={featuredProject.play_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      เปิดดูรายละเอียด
-                      <ArrowRightIcon />
-                    </Link>
-                    {featuredProject.play_url && (
-                      <a
-                        className="btn btn--secondary"
-                        href={featuredProject.play_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        เปิดใช้งาน
-                        <ExternalLinkIcon />
-                      </a>
-                    )}
-                  </div>
+                      เปิดใช้งาน
+                      <ExternalLinkIcon />
+                    </a>
+                  ) : (
+                    <span className="featured-showcase__status">
+                      ยังไม่พร้อมเปิดใช้งาน
+                    </span>
+                  )}
                 </div>
-              </aside>
-            )}
+              </div>
+            </article>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section" aria-labelledby="categories-heading">
         <div className="container">
@@ -205,13 +250,13 @@ export function HomePage({ catalog, stale, onRetry }: HomePageProps) {
 
       <section className="section" aria-labelledby="studio-note-heading">
         <div className="container">
-          <div className="section-header" style={{ marginBottom: 0 }}>
+          <div className="studio-footer-cta">
             <div>
               <h2 id="studio-note-heading" className="section-header__title">
                 รู้จักแนวคิดของ KOKO Math Studio
               </h2>
               <p className="section-header__sub">
-                อ่านวิสัยทัศน์การออกแบบสื่อคณิตศาสตร์และแนวทางการสนับสนุนสตูดิโอ
+                อ่านวิสัยทัศน์การออกแบบสื่อคณิตศาสตร์และที่มาของสตูดิโอ
               </p>
             </div>
             <Link className="btn btn--secondary" to="/about">

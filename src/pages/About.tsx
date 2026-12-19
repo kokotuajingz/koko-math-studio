@@ -7,52 +7,90 @@ interface AboutPageProps {
 
 export function AboutPage({ supportUrl }: AboutPageProps) {
   return (
-    <div className="container" style={{ paddingBottom: '3.5rem' }}>
-      <header className="page-header">
-        <h1 className="page-header__title">เกี่ยวกับ KOKO Math Studio</h1>
-        <p className="page-header__desc">
-          Making Mathematics Tangible. — สตูดิโอสื่อคณิตศาสตร์ที่ทำให้แนวคิดทางคณิตศาสตร์เป็นรูปธรรมผ่านเกม ซอฟต์แวร์ และสื่อโต้ตอบ
+    <div className="container editorial-shell">
+      <header className="editorial-masthead">
+        <p className="section-eyebrow">About the Studio</p>
+        <h1 className="editorial-masthead__title">KOKO Math Studio</h1>
+        <p className="editorial-masthead__tagline">
+          Making Mathematics Tangible.
+        </p>
+        <p className="editorial-masthead__lead">
+          สตูดิโอสื่อคณิตศาสตร์อิสระที่เปลี่ยนแนวคิดทางคณิตศาสตร์ให้จับต้องได้ผ่านเกม
+          สื่อทดลองเชิงโต้ตอบ และซอฟต์แวร์ช่วยสอน
         </p>
       </header>
 
-      <div className="prose-grid">
-        <section className="info-card">
-          <h2>วิสัยทัศน์ของสตูดิโอ</h2>
+      <div className="editorial-body">
+        <section className="editorial-section" aria-labelledby="vision-heading">
+          <h2 id="vision-heading" className="editorial-section__title">
+            วิสัยทัศน์และที่มา
+          </h2>
           <p>
-            KOKO Math Studio สร้างขึ้นเพื่อออกแบบเกมคณิตศาสตร์ สื่อทดลองเชิงโต้ตอบ
-            และซอฟต์แวร์ช่วยสอนที่ช่วยให้ครูเห็นทางเลือกใหม่ในการจัดการเรียนรู้
-            และช่วยให้นักเรียนเข้าถึงสื่อได้สะดวกโดยไม่มีกำแพงด้านบัญชีผู้ใช้
+            แนวคิดทางคณิตศาสตร์จำนวนมากเข้าใจได้ลึกซึ้งขึ้นเมื่อผู้เรียนได้ลองขยับ
+            คาดคะเน และเห็นผลลัพธ์ตรงหน้าด้วยตนเอง แทนการจำสัญลักษณ์หรือสูตรเพียงอย่างเดียว
           </p>
           <p>
-            ทุกสื่อในสตูดิโอเปิดใช้งานฟรี ไม่บังคับลงทะเบียน ไม่คั่นด้วยโฆษณา
-            และไม่ล็อกฟีเจอร์หลักของการเรียนรู้
-          </p>
-        </section>
-
-        <section className="info-card">
-          <h2>ผู้สร้างสตูดิโอ</h2>
-          <p>
-            KOKO Math Studio พัฒนาและดูแลในฐานะสตูดิโอสื่อการเรียนรู้คณิตศาสตร์อิสระ
-            โดยให้ความสำคัญกับตัวผลงานและประสบการณ์การเรียนรู้ในห้องเรียนเป็นหลัก
-          </p>
-          <p>
-            <Link className="category-card__cta" to="/library">
-              สำรวจผลงานทั้งหมดในคลังสื่อ
-              <ArrowRightIcon />
-            </Link>
+            KOKO Math Studio จึงออกแบบสื่อแต่ละชิ้นให้เปิดใช้งานได้ทันทีในห้องเรียนหรือที่บ้าน
+            เพื่อช่วยให้ครูมีทางเลือกใหม่ในการชวนนักเรียนคิดและอภิปราย
+            พร้อมเปิดโอกาสให้นักเรียนได้ทดลองและเรียนรู้ผ่านการเล่นอย่างเป็นธรรมชาติ
           </p>
         </section>
 
-        <section className="info-card">
-          <h2>การสนับสนุนตามสมัครใจ</h2>
+        <section
+          className="editorial-section"
+          aria-labelledby="principles-heading"
+        >
+          <h2 id="principles-heading" className="editorial-section__title">
+            แนวทางการเปิดใช้งานสื่อ
+          </h2>
+          <ul className="editorial-principles">
+            <li>
+              <strong>เปิดใช้งานฟรี</strong>
+              <span>เข้าถึงสื่อการเรียนรู้ทุกชิ้นได้โดยไม่มีค่าใช้จ่าย</span>
+            </li>
+            <li>
+              <strong>ไม่ต้องสมัครสมาชิก</strong>
+              <span>เปิดลิงก์แล้วเริ่มทดลองหรือเล่นได้ทันที ไม่เก็บข้อมูลผู้เรียน</span>
+            </li>
+            <li>
+              <strong>ไม่มีโฆษณาคั่น</strong>
+              <span>รักษาสมาธิและบรรยากาศการเรียนรู้ทั้งบนคอมพิวเตอร์และแท็บเล็ต</span>
+            </li>
+          </ul>
+        </section>
+
+        <section
+          className="editorial-creator"
+          aria-labelledby="creator-heading"
+        >
+          <h2 id="creator-heading" className="editorial-creator__title">
+            ผู้สร้างสตูดิโอ
+          </h2>
+          <p className="editorial-creator__text">
+            KOKO Math Studio พัฒนาและดูแลในฐานะสตูดิโออิสระขนาดเล็ก
+            โดยยึดผลงานและประโยชน์ในห้องเรียนเป็นศูนย์กลาง
+          </p>
+          <Link className="project-card__cta" to="/library">
+            สำรวจผลงานในคลังสื่อ
+            <ArrowRightIcon />
+          </Link>
+        </section>
+
+        <aside
+          className="editorial-support"
+          aria-labelledby="support-heading"
+        >
+          <h2 id="support-heading" className="editorial-support__title">
+            การสนับสนุนตามสมัครใจ
+          </h2>
           {supportUrl ? (
-            <>
-              <p>
-                สื่อทั้งหมดเปิดใช้งานฟรี หากต้องการสนับสนุนการพัฒนาเกมและสื่อคณิตศาสตร์ใหม่
-                ๆ ของสตูดิโอ สามารถสนับสนุนตามสมัครใจผ่านลิงก์ภายนอกด้านล่าง
+            <div className="editorial-support__row">
+              <p className="editorial-support__text">
+                สื่อทั้งหมดเปิดใช้งานฟรี หากต้องการร่วมสนับสนุนการพัฒนาสื่อใหม่ ๆ
+                สามารถสนับสนุนตามสมัครใจได้ที่ลิงก์ภายนอก
               </p>
               <a
-                className="btn btn--primary"
+                className="btn btn--secondary"
                 href={supportUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -60,14 +98,13 @@ export function AboutPage({ supportUrl }: AboutPageProps) {
                 สนับสนุนสตูดิโอ
                 <ExternalLinkIcon />
               </a>
-            </>
+            </div>
           ) : (
-            <p>
+            <p className="editorial-support__text">
               สื่อทั้งหมดเปิดใช้งานฟรี ขณะนี้ยังไม่ได้เปิดช่องทางสนับสนุนภายนอก
-              เมื่อเจ้าของสตูดิโอยืนยันลิงก์ที่ใช้งานได้จริงแล้ว ช่องทางสนับสนุนจะปรากฏในหน้านี้
             </p>
           )}
-        </section>
+        </aside>
       </div>
     </div>
   );

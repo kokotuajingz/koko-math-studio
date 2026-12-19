@@ -4,8 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "validate:projects": "node scripts/validate-projects.mjs",
+    "dev": "npm run validate:projects && vite",
+    "build": "npm run validate:projects && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test"

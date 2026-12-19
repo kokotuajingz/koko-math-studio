@@ -1,7 +1,7 @@
 import { useEffect, type JSX } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { createDemoCatalog } from './catalog/fixtures';
 import type { CatalogState } from './catalog/schema';
+import { useStaticCatalog } from './catalog/staticLoader';
 import { CatalogStateView } from './components/CatalogState';
 import { Shell } from './components/Shell';
 import { SITE_CONFIG } from './config/site';
@@ -93,18 +93,14 @@ export function StudioApp({
   );
 }
 
-const DEMO_CATALOG_STATE: CatalogState = {
-  status: 'ready',
-  catalog: createDemoCatalog(),
-  stale: false,
-};
-
 export default function App() {
+  const { state, retry } = useStaticCatalog(SITE_CONFIG.catalogUrl);
+
   return (
     <HashRouter>
       <StudioApp
-        catalogState={DEMO_CATALOG_STATE}
-        retry={() => {}}
+        catalogState={state}
+        retry={retry}
         supportUrl={SITE_CONFIG.supportUrl}
         demo={SITE_CONFIG.demoMode}
       />

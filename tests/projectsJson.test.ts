@@ -24,6 +24,9 @@ describe('Static projects.json data source', () => {
       'geometry-lab',
     ]);
     expect(slugs).not.toContain('prime-slime');
+    expect(result.catalog.projects[0].play_url).toBe(
+      'https://kokotuajingz.github.io/angle-shot/',
+    );
   });
 
   it('resolves catalog URL cleanly for root dev and GitHub Pages subpath', () => {

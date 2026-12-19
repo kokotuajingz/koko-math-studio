@@ -93,7 +93,7 @@ export function ProjectDetailPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              เปิดใช้งาน
+              {project.type === 'game' ? 'เล่นเกม' : 'เปิดใช้งาน'}
               <ExternalLinkIcon />
             </a>
           ) : (

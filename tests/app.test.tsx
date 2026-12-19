@@ -56,7 +56,7 @@ describe('StudioApp', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('ยังไม่พร้อมเปิดใช้งาน')).toBeInTheDocument();
     expect(
-      screen.queryByRole('link', { name: /เปิดใช้งาน/i }),
+      screen.queryByRole('link', { name: /เล่นเกม|เปิดใช้งาน/i }),
     ).not.toBeInTheDocument();
   });
 
@@ -70,7 +70,7 @@ describe('StudioApp', () => {
       catalogState: makeReadyState([playable]),
     });
 
-    const playLink = screen.getByRole('link', { name: /เปิดใช้งาน/i });
+    const playLink = screen.getByRole('link', { name: /เล่นเกม/i });
     expect(playLink).toHaveAttribute(
       'href',
       'https://play.kokomath.studio/angle-shot',

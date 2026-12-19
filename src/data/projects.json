@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:50:00.000Z",
+  "generated_at": "2026-12-19T16:45:00.000Z",
   "projects": [
     {
       "id": "koko-angle-shot",
@@ -19,11 +19,11 @@
         "เชื่อมโยงตัวเลของศากับทิศทางในพื้นที่จริง"
       ],
       "classroom_use": "ใช้เป็นกิจกรรมนำเข้าสู่บทเรียนเรื่องมุม 5–10 นาที หรือให้นักเรียนทดลองเล่นเป็นคู่แล้วอภิปรายวิธีคาดคะเนขนาดมุม",
-      "play_url": "",
+      "play_url": "https://kokotuajingz.github.io/angle-shot/",
       "status": "published",
       "featured": true,
       "display_order": 1,
-      "updated_at": "2026-12-19T09:00:00.000Z"
+      "updated_at": "2026-12-19T16:45:00.000Z"
     },
     {
       "id": "koko-set-factory",

@@ -155,7 +155,7 @@ export function HomePage({ catalog, stale, onRetry }: HomePageProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      เปิดใช้งาน
+                      {featuredProject.type === 'game' ? 'เล่นเกม' : 'เปิดใช้งาน'}
                       <ExternalLinkIcon />
                     </a>
                   ) : (

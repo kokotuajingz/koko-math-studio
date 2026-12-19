@@ -9,9 +9,9 @@ interface ShellProps {
 }
 
 const NAV_ITEMS = [
-  { to: '/library', label: 'คลังสื่อ (Library)' },
-  { to: '/teachers', label: 'สำหรับครู (For Teachers)' },
-  { to: '/about', label: 'เกี่ยวกับสตูดิโอ (About)' },
+  { to: '/library', label: 'คลังสื่อ' },
+  { to: '/teachers', label: 'สำหรับครู' },
+  { to: '/about', label: 'เกี่ยวกับสตูดิโอ' },
 ] as const;
 
 export function Shell({ children, supportUrl, demo }: ShellProps) {
